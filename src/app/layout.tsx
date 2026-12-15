@@ -1,7 +1,7 @@
 import { getServerVersion } from '@/server/version';
 import { Provider } from 'jotai';
 import type { Metadata } from 'next';
-import React from 'react';
+import type React from 'react';
 import { merge } from '../lib/utils';
 import { LanguageInterval } from './LanguageInterval';
 import { RefetchIntervals } from './RefetchIntervals';
@@ -26,7 +26,7 @@ export default async function RootLayout({
 			<body
 				className={merge(
 					Object.values(fonts).join(' '),
-					'h-screen overflow-hidden font-gabarito antialiased'
+					'font-gabarito h-screen overflow-hidden antialiased'
 				)}
 			>
 				<Provider>

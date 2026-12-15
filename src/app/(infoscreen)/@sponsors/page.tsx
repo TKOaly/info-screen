@@ -23,14 +23,16 @@ const Sponsors = () => {
 				Yhteistyökumppanit
 			</h1>
 			<div className="max-w-m relative flex flex-wrap items-center justify-evenly">
-				{sponsors?.filter((sponsor) => sponsor.logoUrl).map((sponsor) => (
-					<img
-						key={sponsor.logoUrl}
-						alt={sponsor.name.xx}
-						className="aspect-[3/2] w-[15em] object-contain"
-						src={sponsor.logoUrl}
-					/>
-				))}
+				{sponsors
+					?.filter((sponsor) => sponsor.logoUrl)
+					.map((sponsor) => (
+						<img
+							key={sponsor.logoUrl}
+							alt={sponsor.name.xx}
+							className="aspect-3/2 w-[15em] object-contain"
+							src={sponsor.logoUrl}
+						/>
+					))}
 			</div>
 		</Slide>
 	);

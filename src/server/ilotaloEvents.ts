@@ -5,7 +5,7 @@ import { addMinutes, addYears, compareAsc, formatRelative } from 'date-fns';
 const ENTRYPOINT = 'https://ilotalo.matlu.fi/api/events/';
 
 import { customLocale, type mappedRelativeDateToken } from '@/lib/eventUtils';
-import { revalidateTag } from 'next/cache';
+import { updateTag } from 'next/cache';
 import { GET } from './wrappers';
 
 const mapEvents = (events: IlotaloEventData[]) =>
@@ -30,10 +30,7 @@ const groupEvents = (events: IlotaloEvent[]) =>
 	);
 
 export type Room =
-	| 'Kerhotila'
-	| 'Kokoushuone'
-	| 'Christina Regina'
-	| 'Oleskelutila';
+	'Kerhotila' | 'Kokoushuone' | 'Christina Regina' | 'Oleskelutila';
 
 export type Organization =
 	| 'Matrix'
@@ -113,5 +110,5 @@ export const getIlotaloEvents = async () => {
 
 export const revalidateIlotaloEvents = async () => {
 	'use server';
-	revalidateTag(fetchTag);
+	updateTag(fetchTag);
 };

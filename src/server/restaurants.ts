@@ -11,8 +11,8 @@ import {
 	parse,
 	setHours,
 } from 'date-fns';
-import en from 'date-fns/locale/en-US';
-import { revalidateTag } from 'next/cache';
+import { enUS as en } from 'date-fns/locale';
+import { updateTag } from 'next/cache';
 import { GET } from './wrappers';
 
 // Restaurants available in the Unicafe API
@@ -219,10 +219,13 @@ const getLunchHours = (restaurant: RestaurantData) => {
 		times.normal?.find((time) => {
 			// Check if the weekdays are a range
 			if (time.label.includes('–')) {
-				const [startDay, endDay] = time.label.split('–').map(
-					(date) =>
-						parse(date, 'ccc', setHours(getNow(), 0)) || undefined
-				);
+				const [startDay, endDay] = time.label
+					.split('–')
+					.map(
+						(date) =>
+							parse(date, 'ccc', setHours(getNow(), 0)) ||
+							undefined
+					);
 				// Check if current date is in that range
 				return isWithinInterval(getNow(), {
 					start: startDay,
@@ -321,5 +324,5 @@ export const getRestaurants = async (
 
 export const revalidateRestaurants = async () => {
 	'use server';
-	revalidateTag(fetchTag);
+	updateTag(fetchTag);
 };

@@ -8,7 +8,7 @@ import {
 	isAfter,
 	startOfToday,
 } from 'date-fns';
-import { revalidateTag } from 'next/cache';
+import { updateTag } from 'next/cache';
 import { GET } from './wrappers';
 
 const ENTRYPOINT = 'https://event-api.tko-aly.fi/api/events';
@@ -145,5 +145,5 @@ export const getTKOalyEvents = async () => {
 
 export const revalidateTKOalyEvents = async () => {
 	'use server';
-	revalidateTag(fetchTag);
+	updateTag(fetchTag);
 };

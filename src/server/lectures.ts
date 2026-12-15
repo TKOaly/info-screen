@@ -6,13 +6,14 @@ import {
 	addMinutes,
 	compareAsc,
 	formatRelative,
+	type FormatRelativeToken,
 	isSameDay,
 	isSameWeek,
 	isWithinInterval,
 } from 'date-fns';
 import { enGB } from 'date-fns/locale';
 import ical from 'ical';
-import { revalidateTag } from 'next/cache';
+import { updateTag } from 'next/cache';
 
 const ENTRYPOINTS = [
 	'https://optime.helsinki.fi/icalservice/Department/920', // TKT & BSCS
@@ -31,17 +32,15 @@ export type Lecture = {
 };
 
 // This is a custom locale for separating events into the desired groups
-type relativeDateToken = 'today' | 'tomorrow' | 'nextWeek' | 'other';
+type relativeDateToken = Exclude<FormatRelativeToken, 'lastWeek' | 'yesterday'>;
 type mappedRelativeLectureDateToken =
-	| "'Tänään // Today'"
-	| "'Huomenna // Tomorrow'"
-	| mappedRelativeDateToken;
+	"'Tänään // Today'" | "'Huomenna // Tomorrow'" | mappedRelativeDateToken;
 
 const customLocale = {
 	...enGB,
 	formatRelative: function (
 		// We are only grouping future events
-		formatRelativeToken: relativeDateToken,
+		formatRelativeToken: FormatRelativeToken,
 		date: Date,
 		baseDate: Date
 	): mappedRelativeLectureDateToken {
@@ -60,7 +59,7 @@ const customLocale = {
 			nextWeek: "'Ensi viikolla // Next week'",
 			other: "'Myöhemmin // Later'",
 		};
-		return relativeTokens[formatRelativeToken];
+		return relativeTokens[formatRelativeToken as relativeDateToken];
 	},
 };
 
@@ -154,5 +153,5 @@ export const getLectureReservations = async () => {
 
 export const revalidateLectures = async () => {
 	'use server';
-	revalidateTag(fetchTag);
+	updateTag(fetchTag);
 };

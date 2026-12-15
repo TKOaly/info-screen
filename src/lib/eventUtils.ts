@@ -1,8 +1,8 @@
-import { isSameWeek } from 'date-fns';
+import { isSameWeek, type FormatRelativeToken } from 'date-fns';
 import { enGB } from 'date-fns/locale';
 
 // This is a custom locale for separating events into the desired groups
-type relativeDateToken = 'today' | 'tomorrow' | 'nextWeek' | 'other';
+type relativeDateToken = Exclude<FormatRelativeToken, 'lastWeek' | 'yesterday'>;
 export type mappedRelativeDateToken =
 	| "'Tällä viikolla // This week'"
 	| "'Ensi viikolla // Next week'"
@@ -12,7 +12,7 @@ export const customLocale = {
 	...enGB,
 	formatRelative: function (
 		// We are only grouping future events
-		formatRelativeToken: relativeDateToken,
+		formatRelativeToken: FormatRelativeToken,
 		date: Date,
 		baseDate: Date
 	): mappedRelativeDateToken {
@@ -37,6 +37,6 @@ export const customLocale = {
 			nextWeek: "'Ensi viikolla // Next week'",
 			other: "'Myöhemmin // Later'",
 		};
-		return relativeTokens[formatRelativeToken];
+		return relativeTokens[formatRelativeToken as relativeDateToken];
 	},
 };

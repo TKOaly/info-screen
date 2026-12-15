@@ -1,5 +1,6 @@
 'use client';
 import { merge } from '@/lib/utils';
+import { type JSX } from 'react';
 
 type ChipProps = {
 	variant?: keyof typeof variants;
@@ -28,7 +29,7 @@ const Chip = ({
 	return (
 		<div
 			className={merge(
-				'flex max-h-5 w-fit min-w-fit items-center overflow-y-hidden whitespace-nowrap text-nowrap rounded-full p-3 text-lg font-semibold',
+				'flex max-h-5 w-fit min-w-fit items-center overflow-y-hidden rounded-full p-3 text-lg font-semibold text-nowrap whitespace-nowrap',
 				variants[variant],
 				className
 			)}

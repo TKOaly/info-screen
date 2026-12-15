@@ -1,7 +1,7 @@
 'use client';
 
 import { useLang } from '@/lib/lang';
-import { format } from 'date-fns';
+import { format, type FormatOptions } from 'date-fns';
 import { enGB, fi } from 'date-fns/locale';
 
 // Changes between Finnish and English on an interval
@@ -14,13 +14,7 @@ const I18nFormatDate = ({
 }: {
 	date: Date;
 	format: string;
-	options?: {
-		locale?: Locale;
-		weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
-		firstWeekContainsDate?: number;
-		useAdditionalWeekYearTokens?: boolean;
-		useAdditionalDayOfYearTokens?: boolean;
-	};
+	options?: FormatOptions;
 }) => {
 	const lang = useLang();
 
