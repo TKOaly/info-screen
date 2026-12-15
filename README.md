@@ -11,8 +11,8 @@ Production version is live at https://info.tko-aly.fi.
 ```bash
 git clone https://github.com/TKOaly/info-screen.git
 cd info-screen
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 ## Project structure

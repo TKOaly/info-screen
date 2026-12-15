@@ -96,7 +96,7 @@ const orgColors: Partial<
 		text: 'text-[#000000]',
 	},
 	Integralis: {
-		bg: 'ring-[#000000] ring-1 ring-offset-1 ring-offset-transparent bg-gradient-to-r from-[#13DBFC] to-[#FD0AD4]',
+		bg: 'ring-[#000000] ring-1 ring-offset-1 ring-offset-transparent bg-linear-to-r from-[#13DBFC] to-[#FD0AD4]',
 		text: 'text-[#ffffff]',
 	},
 	tiedekunta: {
@@ -120,7 +120,7 @@ const orgColors: Partial<
 		text: 'text-[#ee981b]',
 	},
 	titol: {
-		bg: 'bg-gradient-to-r from-[#001d39] to-[#003e7a]',
+		bg: 'bg-linear-to-r from-[#001d39] to-[#003e7a]',
 		text: 'text-[#ffffff]',
 	},
 	tik: {
@@ -171,7 +171,7 @@ const OrganizationChip = ({
 
 	return (
 		<Chip
-			className={`font-serif text-base ${orgTWColor ?? 'bg-black/20 text-grey-100'}`}
+			className={`font-serif text-base ${orgTWColor ?? 'text-grey-100 bg-black/20'}`}
 		>
 			<I18n>{displayName}</I18n>
 		</Chip>

@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidateTag } from 'next/cache';
+import { updateTag } from 'next/cache';
 import { GET } from './wrappers';
 
 const ENTRYPOINT = 'http://vaalitulos.hyy.fi/2025/votes_by_faculty.json';
@@ -49,4 +49,4 @@ export const getVotingActivity = async () => {
 	};
 };
 
-export const revalidateRepcoVotes = async () => revalidateTag(fetchTag);
+export const revalidateRepcoVotes = async () => updateTag(fetchTag);

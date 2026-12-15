@@ -1,6 +1,6 @@
 'use server';
 import { createClient, type NetworkError } from 'graphql-http';
-import { revalidateTag } from 'next/cache';
+import { updateTag } from 'next/cache';
 
 const ENDPOINT = 'https://api.digitransit.fi/routing/v2/hsl/gtfs/v1';
 const fetchTag = 'hsl-transit';
@@ -118,4 +118,4 @@ export const getTransitData = async (stops: string[]): Promise<TransitData> => {
 		);
 	});
 };
-export const revalidateTransit = async () => revalidateTag(fetchTag);
+export const revalidateTransit = async () => updateTag(fetchTag);

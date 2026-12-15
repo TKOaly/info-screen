@@ -79,7 +79,9 @@ const RegistrationChip = ({
 		[startDate, endDate]
 	);
 
+	// Re-read the client clock after hydration, the initial state uses the server render time
 	useEffect(() => {
+		// eslint-disable-next-line react-hooks/set-state-in-effect
 		updateRegistrationState();
 	}, [startDate, endDate, updateRegistrationState]);
 

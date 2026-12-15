@@ -2,6 +2,7 @@ import { Slide } from '@/components/Carousel';
 import Clock from '@/components/Clock';
 import { getTransitData, type TransitData } from '@/server/transit';
 import { BusFront } from 'lucide-react';
+import { type JSX } from 'react';
 
 export const dynamic = 'force-dynamic'; // No idea how to stop transit api fetch during CI build
 
@@ -100,7 +101,7 @@ const Transit = async () => {
 				<div className="flex items-center gap-x-4 bg-sky-700 p-4 pb-0">
 					<BusFront width={64} height={64} strokeWidth={1.5} />
 					<div className="h-full w-[10px] border-x-[3px]"></div>
-					<h2 className="text-4xl font-bold leading-8 tracking-tight">
+					<h2 className="text-4xl leading-8 font-bold tracking-tight">
 						HSL
 						<br />
 						<span className="font-normal">HRT</span>
@@ -159,7 +160,7 @@ const Transit = async () => {
 			<div className="flex items-center gap-x-4 bg-sky-700 p-4 pb-0">
 				<BusFront width={64} height={64} strokeWidth={1.5} />
 				<div className="h-full w-[10px] border-x-[3px]"></div>
-				<h2 className="text-4xl font-bold leading-8 tracking-tight">
+				<h2 className="text-4xl leading-8 font-bold tracking-tight">
 					HSL
 					<br />
 					<span className="font-normal">HRT</span>

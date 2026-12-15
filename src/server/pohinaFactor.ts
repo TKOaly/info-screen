@@ -1,7 +1,7 @@
 'use server';
 
 import { max } from 'date-fns';
-import { revalidateTag } from 'next/cache';
+import { updateTag } from 'next/cache';
 import { GET } from './wrappers';
 
 const ENTRYPOINT =
@@ -44,4 +44,4 @@ export const getPohinaFactor = async () =>
 		pohinaFactor,
 	}));
 
-export const revalidatePohinaFactor = async () => revalidateTag(fetchTag);
+export const revalidatePohinaFactor = async () => updateTag(fetchTag);
